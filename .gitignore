@@ -1,0 +1,17 @@
+build/
+src/output/
+tests/output/
+
+# Editor and OS files
+.DS_Store
+*.swp
+*.swo
+
+# C/C++ build artifacts
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
