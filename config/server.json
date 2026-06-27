@@ -1,0 +1,11 @@
+{
+  "server": {
+    "mode": "stdio",
+    "host": "127.0.0.1",
+    "port": 8089
+  },
+  "logging": {
+    "level": "info",
+    "console": true
+  }
+}

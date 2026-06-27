@@ -5,6 +5,33 @@
 
 namespace mcp {
 
+McpServer::McpServer(
+    std::string name,
+    std::string version
+) {
+    server_info_.name = std::move(name);
+    server_info_.version = std::move(version);
+
+    capabilities_.tools = ToolsCapability{};
+    capabilities_.resources = ResourcesCapability{};
+    capabilities_.prompts = PromptsCapability{};
+}
+
+InitializeResult McpServer::initialize_result() const {
+    InitializeResult result;
+    result.protocol_version = LatestProtocolVersion;
+    result.capabilities = capabilities_;
+    result.server_info = server_info_;
+    return result;
+}
+
+void McpServer::set_capabilities(
+    const ServerCapabilities& capabilities
+) {
+    capabilities_ = capabilities;
+}
+
+
 void McpServer::register_tool(const Tool& tool,ToolHandler handler) {
     if (tool.name.empty()) {
         throw std::invalid_argument("Tool name cannot be empty");

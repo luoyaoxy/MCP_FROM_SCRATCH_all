@@ -130,29 +130,12 @@ Json prompt_message_to_json(const PromptMessage& message) {
 
 void register_mcp_methods(JsonRpcDispatcher& dispatcher, McpServer& server) {
     dispatcher.registerHandler(
-        "initialize", [](const Json&) -> Json {
-            return {
-                {"protocolVersion", "2024-11-05"},
-                {"capabilities", {
-                    {"tools", {
-                        {"listChanged", false}
-                    }},
+        "initialize",
+        [&server](const Json&) -> Json {
+            InitializeResult result =
+                server.initialize_result();
 
-                    {"resources", {
-                        {"subscribe", false},
-                        {"listChanged", false}
-                    }},
-
-                    {"prompts", {
-                        {"listChanged", false}
-                    }}
-                }},
-
-                {"serverInfo", {
-                    {"name", "mcp-from-scratch"},
-                    {"version", "1.0.0"}
-                }}
-            };
+            return Json(result);
         }
     );
 

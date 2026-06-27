@@ -195,3 +195,205 @@ add_test(NAME http_transport_test COMMAND test_http_transport)
 target_link_libraries(dispatcher_demo PRIVATE
     transport
 )
+
+# config
+
+# config
+add_library(config
+    src/config/config.cpp
+)
+
+target_include_directories(config PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/src
+)
+
+target_link_libraries(config PUBLIC
+    nlohmann_json::nlohmann_json
+)
+
+add_executable(test_config
+    tests/test_config.cpp
+)
+
+target_link_libraries(test_config PRIVATE
+    config
+)
+
+add_test(NAME config_test COMMAND test_config)
+
+target_link_libraries(dispatcher_demo PRIVATE
+    config
+)
+
+
+# log
+# logger
+add_library(logger
+    src/logger/logger.cpp
+)
+
+target_include_directories(logger PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/src
+)
+
+add_executable(test_logger
+    tests/test_logger.cpp
+)
+
+target_link_libraries(test_logger PRIVATE
+    logger
+)
+
+add_test(NAME logger_test COMMAND test_logger)
+
+target_link_libraries(dispatcher_demo PRIVATE
+    logger
+)
+
+# types
+target_sources(mcp_core PRIVATE
+    src/mcp/types.cpp
+)
+
+add_executable(test_types
+    tests/test_types.cpp
+)
+
+target_link_libraries(test_types PRIVATE
+    mcp_core
+)
+
+add_test(NAME types_test COMMAND test_types)
+
+# initialize
+add_executable(test_initialize
+    tests/test_initialize.cpp
+)
+
+target_link_libraries(test_initialize PRIVATE
+    mcp_core
+)
+
+add_test(NAME initialize_test COMMAND test_initialize)
+
+# 天气
+# get_weather / write_file tests
+add_executable(test_extra_tools
+    tests/test_extra_tools.cpp
+)
+
+target_link_libraries(test_extra_tools PRIVATE
+    capabilities
+)
+
+add_test(
+    NAME extra_tools_test
+    COMMAND test_extra_tools
+)
+
+# HTTP health/root/CORS tests
+add_executable(test_http_routes
+    tests/test_http_routes.cpp
+)
+
+target_link_libraries(test_http_routes PRIVATE
+    transport
+)
+
+add_test(
+    NAME http_routes_test
+    COMMAND test_http_routes
+)
+
+# sse
+target_sources(transport PRIVATE
+    src/transport/sse_event.cpp
+)
+
+add_executable(test_sse_event
+    tests/test_sse_event.cpp
+)
+
+target_link_libraries(test_sse_event PRIVATE
+    transport
+)
+
+add_test(
+    NAME sse_event_test
+    COMMAND test_sse_event
+)
+
+# Simple MCP Client
+add_library(mcp_client
+    src/client/mcp_client.cpp
+)
+
+target_include_directories(mcp_client PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/src
+)
+
+target_link_libraries(mcp_client PUBLIC
+    mcp_core
+    httplib::httplib
+)
+
+add_executable(mcp_client_demo
+    examples/mcp_client_demo.cpp
+)
+
+target_link_libraries(mcp_client_demo PRIVATE
+    mcp_client
+)
+
+# MCP Client integration test
+add_executable(test_mcp_client
+    tests/test_mcp_client.cpp
+)
+
+target_link_libraries(test_mcp_client PRIVATE
+    mcp_client
+    transport
+    mcp_core
+    dispatcher
+    httplib::httplib
+)
+
+add_test(
+    NAME mcp_client_test
+    COMMAND test_mcp_client
+)
+
+# Ollama integration
+add_library(ollama_client
+    src/ai/ollama_client.cpp
+)
+
+target_include_directories(ollama_client PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/src
+)
+
+target_link_libraries(ollama_client PUBLIC
+    mcp_client
+    httplib::httplib
+)
+
+add_executable(ollama_mcp_demo
+    examples/ollama_mcp_demo.cpp
+)
+
+target_link_libraries(ollama_mcp_demo PRIVATE
+    ollama_client
+)
+
+add_executable(test_ollama_bridge
+    tests/test_ollama_bridge.cpp
+)
+
+target_link_libraries(test_ollama_bridge PRIVATE
+    ollama_client
+)
+
+add_test(
+    NAME ollama_bridge_test
+    COMMAND test_ollama_bridge
+)
